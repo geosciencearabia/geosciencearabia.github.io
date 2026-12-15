@@ -3,106 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geoscience Arabia</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <title>Geoscience Arabia — Portal</title>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-canvas: #F8FAFC;
+      --grid-line: rgba(148, 163, 184, 0.08);
+      --surface-card: #FFFFFF;
+      --surface-tile: #F8FAFC;
+      --border-subtle: #E2E8F0;
+      --border-hover: #CBD5E1;
+      --ink-primary: #0F172A;
+      --ink-muted: #64748B;
+      --arrow-muted: #94A3B8;
+      --accent-teal: #2E7D8C;
+      --accent-amber: #F3A833;
+    }
+
+    html, body {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle 64px square grid lines across the clean light background */
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #EFE6D5;
-      color: #1B1822;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      background-position: center top;
+    }
+
+    /* Optical top spacer to keep hero visually balanced above center */
+    .top-spacer {
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    /* Centered Hero & Portal Cards Container */
+    .portal-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px 48px;
+      width: 100%;
+    }
+
+    /* Centered 64x64 App Icon Badge */
+    .brand-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 4px 12px -2px rgba(15, 23, 42, 0.06),
+        0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .brand-badge img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-badge svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    /* Bold Dark Slate Brand Title */
+    .brand-title {
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* Side-by-Side Horizontal Action Cards Row */
+    .cards-row {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .cards-row {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+    }
+
+    /* Individual Portal Action Card */
+    .portal-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      box-shadow:
+        0 2px 6px -1px rgba(15, 23, 42, 0.04),
+        0 1px 2px -1px rgba(15, 23, 42, 0.03);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow:
+        0 10px 20px -6px rgba(15, 23, 42, 0.08),
+        0 3px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .portal-card:active {
+      transform: translateY(0);
+    }
+
+    .portal-card:focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Square Mini Icon Tile inside Card */
+    .card-icon-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--surface-tile);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .card-icon-tile img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-icon-tile svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .card-label {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      width: 15px;
+      height: 15px;
+      color: var(--arrow-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .portal-card:hover .card-arrow {
+      color: var(--ink-primary);
+      transform: translateX(2px);
+    }
+
+    .portal-card:hover .card-arrow.diagonal {
+      transform: translate(2px, -2px);
+    }
+
+    /* Minimal Single-Line Footer */
+    .portal-footer {
+      padding: 20px 24px;
+      width: 100%;
+    }
+
+    .footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .footer-dot {
+      color: var(--border-hover);
+      user-select: none;
+    }
+
+    .footer-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-email:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-email svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#F3A833]/30">
+<body>
 
-  <!-- Top spacer for vertical optical centering -->
-  <div class="h-10" aria-hidden="true"></div>
+  <!-- Optical Top Spacer -->
+  <div class="top-spacer" aria-hidden="true"></div>
 
-  <!-- Main Canvas: Strictly Two Standalone Button Cards -->
-  <main class="flex-1 flex items-center justify-center px-6 py-12">
-    <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-6">
+  <!-- Center Hero & Action Cards -->
+  <main class="portal-main">
+
+    <!-- 64x64 Rounded App Icon Badge -->
+    <div class="brand-badge">
+      <img
+        src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
+        alt="Geoscience Arabia"
+        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+      />
+      <!-- Automatic Inline SVG Fallback: Dune & Sun Mark -->
+      <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Geoscience Arabia Mark">
+        <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.6" />
+        <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+        <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- Brand Title -->
+    <h1 class="brand-title">Geoscience Arabia</h1>
+
+    <!-- Two Side-by-Side Horizontal Action Cards -->
+    <div class="cards-row">
 
       <!-- Card 1: Virtual Outcrop -->
       <a href="https://geoarabia.com"
-         class="group relative flex flex-col items-center justify-center text-center bg-[#FAF6EE] hover:bg-white rounded-2xl border border-[#C4BEB4] hover:border-[#9E978D] px-8 py-12 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(27,24,34,0.10)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1822]">
-        
-        <!-- Icon Badge -->
-        <div class="w-20 h-20 mb-6 rounded-2xl bg-[#EFE6D5]/70 border border-[#D4CEC4] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <!-- Custom 3D Outcrop & Compass SVG -->
-          <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Golden Sun / Orientation Node -->
-            <circle cx="35" cy="12" r="4.5" fill="#F3A833" stroke="#1B1822" stroke-width="2.4" />
-            <!-- 3D Geological Outcrop Cliff Block -->
-            <path d="M8 28L19 18L28 22L40 16V32L27 39L8 34V28Z" stroke="#1B1822" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Internal Bedding & Escarpment Planes -->
-            <path d="M19 18V36.5" stroke="#1B1822" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M8 28L19 25L28 29L40 24" stroke="#1B1822" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M13.5 35.4V23" stroke="#1B1822" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3" />
-          </svg>
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Virtual Outcrop — geoarabia.com"
+         class="portal-card">
+        <div class="card-left">
+          <span class="card-icon-tile">
+            <img
+              src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
+              alt=""
+              aria-hidden="true"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Inline SVG Fallback: Dune & Sun Mark -->
+            <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.8" />
+              <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+              <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+              <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+              <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="card-label">Virtual Outcrop</span>
         </div>
 
-        <span class="text-xl font-bold tracking-tight text-[#1B1822]">
-          Virtual Outcrop
-        </span>
+        <!-- Subtle Diagonal External Arrow -->
+        <svg class="card-arrow diagonal" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4.75 11.25L11.25 4.75M11.25 4.75H5.75M11.25 4.75V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </a>
 
       <!-- Card 2: Stratigraphy -->
       <a href="https://geosciencearabia.com/strata"
-         class="group relative flex flex-col items-center justify-center text-center bg-[#FAF6EE] hover:bg-white rounded-2xl border border-[#C4BEB4] hover:border-[#9E978D] px-8 py-12 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(27,24,34,0.10)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1822]">
-        
-        <!-- Icon Badge -->
-        <div class="w-20 h-20 mb-6 rounded-2xl bg-[#EFE6D5]/70 border border-[#D4CEC4] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <!-- Custom Stratigraphic Column SVG -->
-          <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Golden Highlighted Marker Bed -->
-            <path d="M13 18H33L31 24H13V18Z" fill="#F3A833" />
-            <!-- Outer Stratigraphic Column Frame -->
-            <path d="M13 10H35L32 18H33L30 24H34L31 38H13V10Z" stroke="#1B1822" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Horizontal Strata Bedding Lines -->
-            <path d="M13 18H33" stroke="#1B1822" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M13 24H31" stroke="#1B1822" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M13 31H32.5" stroke="#1B1822" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Lithology Symbols (Brick / Bedding Ticks) -->
-            <path d="M21 10V18M27 14H33.5" stroke="#1B1822" stroke-width="2" stroke-linecap="round" />
-            <path d="M20 24V31M26 24V31" stroke="#1B1822" stroke-width="2" stroke-linecap="round" />
-          </svg>
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Stratigraphy — geosciencearabia.com/strata"
+         class="portal-card">
+        <div class="card-left">
+          <span class="card-icon-tile">
+            <!-- Clean Geological Stratigraphic Column SVG Icon -->
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8.5" y="12" width="15" height="4" fill="#F3A833" />
+              <rect x="8.5" y="6.5" width="15" height="19" rx="1.5" stroke="#0F172A" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M8.5 12H23.5M8.5 16H23.5M8.5 20.5H23.5" stroke="#0F172A" stroke-width="1.65" stroke-linecap="round" />
+              <path d="M14 6.5V12M18.5 16V20.5" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="card-label">Stratigraphy</span>
         </div>
 
-        <span class="text-xl font-bold tracking-tight text-[#1B1822]">
-          Stratigraphy
-        </span>
+        <!-- Subtle Right Arrow -->
+        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </a>
 
     </div>
   </main>
 
-  <!-- Minimal Footer with Dune & Sun Logo, Copyright, and Email -->
-  <footer class="py-7 px-6">
-    <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 text-xs font-medium text-[#1B1822]/75">
-      <div class="flex items-center gap-2.5">
-        <!-- Recreated Geoscience Arabia Dune & Sun Logo Mark -->
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Geoscience Arabia Logo">
-          <!-- Golden Sun -->
-          <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#1B1822" stroke-width="3.6" />
-          <!-- Top Split Dune Crest -->
-          <path d="M13 31C19 30 24 27 28 25" stroke="#1B1822" stroke-width="3.6" stroke-linecap="round" />
-          <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#1B1822" stroke-width="3.6" stroke-linecap="round" />
-          <!-- Middle Flowing Dune Wave -->
-          <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#1B1822" stroke-width="3.6" stroke-linecap="round" />
-          <!-- Bottom Flowing Dune Wave -->
-          <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#1B1822" stroke-width="3.6" stroke-linecap="round" />
+  <!-- Minimal Single-Line Footer -->
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Geoscience Arabia</span>
+      <span class="footer-dot" aria-hidden="true">&bull;</span>
+      <a href="mailto:info@geosciencearabia.com" class="footer-email">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+          <path d="M2.25 4.25L8 8.5L13.75 4.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>&copy; 2026 Geoscience Arabia</span>
-      </div>
-
-      <span class="hidden sm:inline text-[#1B1822]/30" aria-hidden="true">&bull;</span>
-
-      <a href="mailto:info@geosciencearabia.com"
-         class="text-[#1B1822]/80 hover:text-[#1B1822] underline decoration-[#1B1822]/30 hover:decoration-[#1B1822] underline-offset-4 transition-colors">
-        info@geosciencearabia.com
+        <span>info@geosciencearabia.com</span>
       </a>
     </div>
   </footer>
