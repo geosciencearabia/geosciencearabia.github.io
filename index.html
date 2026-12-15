@@ -13,7 +13,6 @@
 
     :root {
       --bg-canvas: #F8FAFC;
-      --grid-line: rgba(148, 163, 184, 0.08);
       --surface-card: #FFFFFF;
       --surface-tile: #F8FAFC;
       --border-subtle: #E2E8F0;
@@ -36,16 +35,11 @@
       overflow-x: hidden;
     }
 
-    /* Subtle 64px square grid lines across the clean light background */
+    /* Clean solid light background with no grid lines or mesh */
     body {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 64px 64px;
-      background-position: center top;
     }
 
     /* Optical top spacer to keep hero visually balanced above center */
@@ -97,22 +91,22 @@
 
     /* Bold Dark Slate Brand Title */
     .brand-title {
-      font-size: clamp(26px, 4vw, 32px);
+      font-size: 28px;
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
       color: var(--ink-primary);
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     /* Side-by-Side Horizontal Action Cards Row */
     .cards-row {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (max-width: 540px) {
@@ -130,7 +124,7 @@
       gap: 12px;
       background-color: var(--surface-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px 16px;
       text-decoration: none;
       color: var(--ink-primary);
@@ -214,11 +208,7 @@
 
     .portal-card:hover .card-arrow {
       color: var(--ink-primary);
-      transform: translateX(2px);
-    }
-
-    .portal-card:hover .card-arrow.diagonal {
-      transform: translate(2px, -2px);
+      transform: translateX(3px);
     }
 
     /* Minimal Single-Line Footer */
@@ -234,10 +224,26 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
       line-height: 1.4;
       color: var(--ink-muted);
+    }
+
+    .footer-mark {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .footer-mark-svg {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     .footer-dot {
@@ -327,9 +333,9 @@
           <span class="card-label">Virtual Outcrop</span>
         </div>
 
-        <!-- Subtle Diagonal External Arrow -->
-        <svg class="card-arrow diagonal" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M4.75 11.25L11.25 4.75M11.25 4.75H5.75M11.25 4.75V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Subtle Right Arrow -->
+        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </a>
 
@@ -364,6 +370,20 @@
   <!-- Minimal Single-Line Footer -->
   <footer class="portal-footer">
     <div class="footer-inner">
+      <img
+        src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
+        alt=""
+        aria-hidden="true"
+        class="footer-mark"
+        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+      />
+      <svg class="footer-mark-svg hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.8" />
+        <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+        <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
+      </svg>
       <span>&copy; 2026 Geoscience Arabia</span>
       <span class="footer-dot" aria-hidden="true">&bull;</span>
       <a href="mailto:info@geosciencearabia.com" class="footer-email">
