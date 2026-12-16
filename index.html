@@ -12,16 +12,19 @@
     }
 
     :root {
-      --bg-canvas: #F8FAFC;
-      --surface-card: #FFFFFF;
-      --surface-tile: #F8FAFC;
-      --border-subtle: #E2E8F0;
-      --border-hover: #CBD5E1;
-      --ink-primary: #0F172A;
-      --ink-muted: #64748B;
-      --arrow-muted: #94A3B8;
-      --accent-teal: #2E7D8C;
-      --accent-amber: #F3A833;
+      --bg-canvas: #f6f8fb;
+      --surface-card: rgba(255, 255, 255, 0.92);
+      --surface-tile: #f6f8fb;
+      --border-subtle: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --ink-primary: #0f172a;
+      --ink-muted: #64748b;
+      --arrow-muted: #94a3b8;
+      --accent-teal: #2e7d8c;
+      --accent-amber: #f3a833;
+      --status-bg: #fef3c7;
+      --status-border: #fde68a;
+      --status-text: #92400e;
     }
 
     html, body {
@@ -33,23 +36,32 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-    }
-
-    /* Clean solid light background with no grid lines or mesh */
-    body {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
     }
 
-    /* Optical top spacer to keep hero visually balanced above center */
+    /* Animated Wireframe Mesh Canvas */
+    #mesh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
     .top-spacer {
       height: 32px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Centered Hero & Portal Cards Container */
     .portal-main {
+      position: relative;
+      z-index: 1;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -59,7 +71,6 @@
       width: 100%;
     }
 
-    /* Centered 64x64 App Icon Badge */
     .brand-badge {
       width: 64px;
       height: 64px;
@@ -74,6 +85,7 @@
       justify-content: center;
       margin-bottom: 18px;
       overflow: hidden;
+      backdrop-filter: blur(6px);
     }
 
     .brand-badge img {
@@ -89,7 +101,6 @@
       display: block;
     }
 
-    /* Bold Dark Slate Brand Title */
     .brand-title {
       font-size: 28px;
       font-weight: 700;
@@ -100,7 +111,6 @@
       margin-bottom: 34px;
     }
 
-    /* Side-by-Side Horizontal Action Cards Row */
     .cards-row {
       width: 100%;
       max-width: 540px;
@@ -116,7 +126,6 @@
       }
     }
 
-    /* Individual Portal Action Card */
     .portal-card {
       display: flex;
       align-items: center;
@@ -128,17 +137,20 @@
       padding: 14px 16px;
       text-decoration: none;
       color: var(--ink-primary);
+      backdrop-filter: blur(8px);
       box-shadow:
         0 2px 6px -1px rgba(15, 23, 42, 0.04),
         0 1px 2px -1px rgba(15, 23, 42, 0.03);
       transition:
         transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
     }
 
     .portal-card:hover {
       transform: translateY(-2px);
+      background-color: #ffffff;
       border-color: var(--border-hover);
       box-shadow:
         0 10px 20px -6px rgba(15, 23, 42, 0.08),
@@ -161,7 +173,6 @@
       min-width: 0;
     }
 
-    /* Square Mini Icon Tile inside Card */
     .card-icon-tile {
       width: 38px;
       height: 38px;
@@ -188,6 +199,14 @@
       display: block;
     }
 
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+    }
+
     .card-label {
       font-size: 15px;
       font-weight: 600;
@@ -196,6 +215,18 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .card-status {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--status-text);
+      background-color: var(--status-bg);
+      border: 1px solid var(--status-border);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
     }
 
     .card-arrow {
@@ -211,8 +242,9 @@
       transform: translateX(3px);
     }
 
-    /* Minimal Single-Line Footer */
     .portal-footer {
+      position: relative;
+      z-index: 1;
       padding: 20px 24px;
       width: 100%;
     }
@@ -274,24 +306,32 @@
     .hidden {
       display: none !important;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #mesh-canvas {
+        display: none;
+      }
+      .portal-card,
+      .card-arrow {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Optical Top Spacer -->
+  <canvas id="mesh-canvas" aria-hidden="true"></canvas>
+
   <div class="top-spacer" aria-hidden="true"></div>
 
-  <!-- Center Hero & Action Cards -->
   <main class="portal-main">
 
-    <!-- 64x64 Rounded App Icon Badge -->
     <div class="brand-badge">
       <img
         src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
         alt="Geoscience Arabia"
         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
       />
-      <!-- Automatic Inline SVG Fallback: Dune & Sun Mark -->
       <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Geoscience Arabia Mark">
         <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.6" />
         <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
@@ -301,13 +341,10 @@
       </svg>
     </div>
 
-    <!-- Brand Title -->
     <h1 class="brand-title">Geoscience Arabia</h1>
 
-    <!-- Two Side-by-Side Horizontal Action Cards -->
     <div class="cards-row">
 
-      <!-- Card 1: Virtual Outcrop -->
       <a href="https://geoarabia.com"
          target="_blank"
          rel="noopener noreferrer"
@@ -321,7 +358,6 @@
               aria-hidden="true"
               onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
             />
-            <!-- Inline SVG Fallback: Dune & Sun Mark -->
             <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.8" />
               <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
@@ -330,24 +366,23 @@
               <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
             </svg>
           </span>
-          <span class="card-label">Virtual Outcrop</span>
+          <div class="card-text">
+            <span class="card-label">Virtual Outcrop</span>
+          </div>
         </div>
 
-        <!-- Subtle Right Arrow -->
         <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </a>
 
-      <!-- Card 2: Stratigraphy -->
       <a href="https://geosciencearabia.com/strata"
          target="_blank"
          rel="noopener noreferrer"
-         aria-label="Stratigraphy — geosciencearabia.com/strata"
+         aria-label="Stratigraphy (in progress) — geosciencearabia.com/strata"
          class="portal-card">
         <div class="card-left">
           <span class="card-icon-tile">
-            <!-- Clean Geological Stratigraphic Column SVG Icon -->
             <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="8.5" y="12" width="15" height="4" fill="#F3A833" />
               <rect x="8.5" y="6.5" width="15" height="19" rx="1.5" stroke="#0F172A" stroke-width="1.75" stroke-linejoin="round" />
@@ -355,10 +390,12 @@
               <path d="M14 6.5V12M18.5 16V20.5" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
             </svg>
           </span>
-          <span class="card-label">Stratigraphy</span>
+          <div class="card-text">
+            <span class="card-label">Stratigraphy</span>
+            <span class="card-status">in progress</span>
+          </div>
         </div>
 
-        <!-- Subtle Right Arrow -->
         <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -367,7 +404,6 @@
     </div>
   </main>
 
-  <!-- Minimal Single-Line Footer -->
   <footer class="portal-footer">
     <div class="footer-inner">
       <img
@@ -395,6 +431,90 @@
       </a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('mesh-canvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const cols = 44;
+      const rows = 18;
+      let t = 0;
+
+      function elevation(col, row, time) {
+        const nx = col / (cols - 1);
+        const ny = row / (rows - 1);
+        const ridge = Math.sin(nx * Math.PI * 2.2 + time * 0.45) * 26;
+        const swell = Math.cos(nx * Math.PI * 3.7 - time * 0.3 + ny * 2.1) * 14;
+        const ripple = Math.sin((nx + ny * 0.6) * 8 + time * 0.7) * 6;
+        return ridge + swell + ripple;
+      }
+
+      function project(col, row, time) {
+        const nx = col / (cols - 1);
+        const ny = row / (rows - 1);
+        const spreadX = 1.35;
+        const x = (nx - 0.5) * width * spreadX + width * 0.5;
+        const baseTop = height * 0.54;
+        const depthSpan = height * 0.48;
+        const y = baseTop + ny * depthSpan + elevation(col, row, time) * (0.35 + ny * 0.75);
+        return { x, y };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        t += 0.012;
+
+        ctx.lineWidth = 0.85;
+
+        // Horizontal wireframe lines
+        for (let r = 0; r < rows; r++) {
+          const alpha = 0.08 + (r / rows) * 0.14;
+          ctx.strokeStyle = `rgba(46, 125, 140, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          for (let c = 0; c < cols; c++) {
+            const p = project(c, r, t);
+            if (c === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+
+        // Cross-mesh lines
+        for (let c = 0; c < cols; c++) {
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.09)';
+          ctx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            const p = project(c, r, t);
+            if (r === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+  </script>
 
 </body>
 </html>
