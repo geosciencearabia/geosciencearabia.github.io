@@ -31,6 +31,7 @@
 
     html, body {
       min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
@@ -144,16 +145,38 @@
 
     .cards-row {
       width: 100%;
-      max-width: 720px;
+      max-width: 476px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    /* Join the team: one button below the video */
+    .join-row {
+      width: auto;
+      max-width: 231px;
+      margin-top: 18px;
+      display: grid;
     }
 
     @media (max-width: 640px) {
       .cards-row {
-        grid-template-columns: 1fr;
-        max-width: 340px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 278px;
+        gap: 8px;
+      }
+
+      .join-row {
+        width: 100%;
+        max-width: 135px;
+      }
+
+      .top-spacer {
+        height: 0;
+      }
+
+      .portal-main {
+        padding: 24px 16px 8px;
       }
     }
 
@@ -412,6 +435,57 @@
       outline-offset: -4px;
     }
 
+    /* Join the team: highlighted with the amber accent */
+    .portal-card--join {
+      background-color: var(--accent-amber);
+      border-color: #e0951f;
+    }
+
+    .portal-card--join:hover {
+      background-color: #f5b54d;
+      border-color: #d98c16;
+      box-shadow:
+        0 0 0 3px rgba(243, 168, 51, 0.2),
+        0 10px 20px -6px rgba(217, 140, 22, 0.35);
+    }
+
+    .portal-card--join:focus-visible {
+      outline-color: var(--ink-primary);
+    }
+
+    .portal-card--join .card-arrow,
+    .portal-card--join:hover .card-arrow {
+      color: var(--ink-primary);
+    }
+
+    /* Phones: three compact cards in one row (icon above label) */
+    @media (max-width: 640px) {
+      .portal-card {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 6px;
+      }
+
+      .card-left {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .card-text {
+        align-items: center;
+      }
+
+      .card-label {
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .card-arrow {
+        display: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .portal-card,
       .card-arrow,
@@ -506,30 +580,6 @@
         </svg>
       </a>
 
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqcdmMzVkyg9wPre1unoU4I3A-en9FdnY_VeEFWwtQgRAXZA/viewform"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Support / Join the team — opens Google Form"
-         class="portal-card">
-        <div class="card-left">
-          <span class="card-icon-tile">
-            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="13" cy="11.5" r="4" stroke="#0F172A" stroke-width="1.75" />
-              <path d="M5.5 25C5.5 20.8 8.9 18 13 18C17.1 18 20.5 20.8 20.5 25" stroke="#0F172A" stroke-width="1.75" stroke-linecap="round" />
-              <circle cx="23" cy="13" r="4.5" fill="#F3A833" />
-              <path d="M23 10.8V15.2M20.8 13H25.2" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-          </span>
-          <div class="card-text">
-            <span class="card-label">Support / Join the team</span>
-          </div>
-        </div>
-
-        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-
     </div>
 
     <div class="video-card">
@@ -543,6 +593,24 @@
           </span>
         </button>
       </div>
+    </div>
+
+    <div class="join-row">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqcdmMzVkyg9wPre1unoU4I3A-en9FdnY_VeEFWwtQgRAXZA/viewform"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Join the team — opens Google Form"
+         class="portal-card portal-card--join">
+        <div class="card-left">
+          <div class="card-text">
+            <span class="card-label">Join the team</span>
+          </div>
+        </div>
+
+        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </main>
 
