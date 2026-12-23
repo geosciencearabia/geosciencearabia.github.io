@@ -74,11 +74,23 @@
       background: radial-gradient(ellipse 70% 60% at 50% 46%, rgba(246, 248, 251, 0.8) 0%, rgba(246, 248, 251, 0.15) 60%, rgba(246, 248, 251, 0.35) 100%);
     }
 
-    .top-spacer {
-      height: 32px;
-      flex-shrink: 0;
+    /* Header: brand on the left, menu on the right */
+    .portal-header {
       position: relative;
-      z-index: 1;
+      z-index: 2; /* above the video, so the small-screen menu can open over it */
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 16px 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .portal-main {
@@ -89,187 +101,104 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 24px 48px;
+      padding: 16px 24px;
       width: 100%;
     }
 
     .brand-badge {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background-color: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow:
-        0 4px 12px -2px rgba(15, 23, 42, 0.06),
-        0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      width: 48px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      overflow: hidden;
-      backdrop-filter: blur(6px);
+      flex-shrink: 0;
     }
 
+    /* the image has empty margins, so it is drawn larger than its box */
     .brand-badge img {
-      width: 40px;
-      height: 40px;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
       object-fit: contain;
       display: block;
     }
 
     .brand-badge svg {
-      width: 38px;
-      height: 38px;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
       display: block;
     }
 
     .brand-title {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
       color: var(--ink-primary);
-      text-align: center;
-      margin-bottom: 34px;
+      white-space: nowrap;
     }
 
-    .brand-title::after {
-      content: "";
-      display: block;
-      width: 44px;
-      height: 4px;
-      margin: 12px auto 0;
-      border-radius: 2px;
-      background-color: var(--accent-amber);
-    }
-
-    .cards-row {
-      width: 100%;
-      max-width: 476px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    /* Join the team: one button below the video */
-    .join-row {
-      width: auto;
-      max-width: 231px;
-      margin-top: 18px;
-      display: grid;
-    }
-
-    @media (max-width: 640px) {
-      .cards-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 278px;
-        gap: 8px;
-      }
-
-      .join-row {
-        width: 100%;
-        max-width: 135px;
-      }
-
-      .top-spacer {
-        height: 0;
-      }
-
-      .portal-main {
-        padding: 24px 16px 8px;
-      }
-    }
-
-    .portal-card {
+    .portal-menu {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background-color: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: var(--ink-primary);
-      backdrop-filter: blur(8px);
-      box-shadow:
-        0 2px 6px -1px rgba(15, 23, 42, 0.04),
-        0 1px 2px -1px rgba(15, 23, 42, 0.03);
-      transition:
-        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+      gap: 8px;
     }
 
-    .portal-card:hover {
-      transform: translateY(-2px);
-      background-color: #ffffff;
-      border-color: var(--accent-teal);
-      box-shadow:
-        0 0 0 3px rgba(46, 125, 140, 0.12),
-        0 10px 20px -6px rgba(46, 125, 140, 0.22);
+    /* The links sit directly in the menu; on small screens they open from the menu button */
+    .menu-more {
+      display: contents;
     }
 
-    .portal-card:active {
-      transform: translateY(0);
+    .menu-toggle {
+      display: none;
     }
 
-    .portal-card:focus-visible {
-      outline: 2px solid var(--accent-amber);
-      outline-offset: 2px;
-    }
-
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .card-icon-tile {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background-color: var(--teal-tint);
-      border: 1px solid var(--teal-border);
+    .menu-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .card-icon-tile img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .card-icon-tile svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .card-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .card-label {
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      color: var(--ink-primary);
       line-height: 1.25;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .card-status {
+    .menu-link:hover {
+      color: var(--accent-teal);
+      background-color: var(--teal-tint);
+    }
+
+    .menu-link:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    /* Join the team: highlighted with the amber accent */
+    .menu-link--join {
+      margin-left: 8px;
+      padding: 0 18px;
+      background-color: var(--accent-amber);
+    }
+
+    .menu-link--join:hover {
+      color: var(--ink-primary);
+      background-color: #f5b54d;
+    }
+
+    .menu-link--join:focus-visible {
+      outline-color: var(--ink-primary);
+    }
+
+    .menu-status {
       font-size: 11px;
       font-weight: 600;
       line-height: 1.2;
@@ -278,20 +207,6 @@
       border: 1px solid var(--status-border);
       border-radius: 999px;
       padding: 2px 7px;
-      white-space: nowrap;
-    }
-
-    .card-arrow {
-      width: 15px;
-      height: 15px;
-      color: var(--arrow-muted);
-      flex-shrink: 0;
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .portal-card:hover .card-arrow {
-      color: var(--accent-amber);
-      transform: translateX(3px);
     }
 
     .portal-footer {
@@ -362,8 +277,9 @@
     /* Documentary video */
     .video-card {
       width: 100%;
-      max-width: 880px;
-      margin-top: 18px;
+      /* as large as fits between header and footer without scrolling */
+      max-width: min(1120px, max(280px, calc((100vh - 248px) * 16 / 9)));
+      max-width: min(1120px, max(280px, calc((100dvh - 248px) * 16 / 9)));
       border-radius: 14px;
       overflow: hidden;
       background-color: var(--ink-primary);
@@ -435,60 +351,187 @@
       outline-offset: -4px;
     }
 
-    /* Join the team: highlighted with the amber accent */
-    .portal-card--join {
-      background-color: var(--accent-amber);
-      border-color: #e0951f;
+    .video-note {
+      max-width: 1120px;
+      margin-top: 12px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--status-text);
+      background-color: var(--status-bg);
+      border: 1px solid var(--status-border);
     }
 
-    .portal-card--join:hover {
-      background-color: #f5b54d;
-      border-color: #d98c16;
-      box-shadow:
-        0 0 0 3px rgba(243, 168, 51, 0.2),
-        0 10px 20px -6px rgba(217, 140, 22, 0.35);
+    /* Larger tap area for the email link without changing the layout */
+    @media (min-width: 801px) {
+      .footer-email {
+        padding: 14px 0;
+        margin: -14px 0;
+      }
     }
 
-    .portal-card--join:focus-visible {
-      outline-color: var(--ink-primary);
-    }
-
-    .portal-card--join .card-arrow,
-    .portal-card--join:hover .card-arrow {
-      color: var(--ink-primary);
-    }
-
-    /* Phones: three compact cards in one row (icon above label) */
-    @media (max-width: 640px) {
-      .portal-card {
-        flex-direction: column;
-        justify-content: center;
+    /* Small screens: brand, Join button and a menu button that opens the other links */
+    @media (max-width: 800px) {
+      .portal-header {
         gap: 8px;
-        padding: 12px 6px;
+        padding: 12px 16px 8px;
       }
 
-      .card-left {
-        flex-direction: column;
-        gap: 8px;
+      .brand {
+        gap: 10px;
       }
 
-      .card-text {
+      .menu-link--join {
+        order: -1;
+        margin-left: 0;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+
+      .menu-toggle {
+        display: flex;
         align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border: 0;
+        border-radius: 10px;
+        background-color: transparent;
+        color: var(--ink-primary);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
 
-      .card-label {
-        font-size: 13px;
-        text-align: center;
+      .menu-toggle[aria-expanded="true"] {
+        background-color: var(--teal-tint);
       }
 
-      .card-arrow {
+      .menu-toggle:focus-visible {
+        outline: 2px solid var(--accent-teal);
+        outline-offset: 2px;
+      }
+
+      .menu-toggle svg {
+        width: 28px;
+        height: 28px;
+        display: block;
+      }
+
+      .menu-more {
         display: none;
+        position: absolute;
+        top: 100%;
+        right: 16px;
+        min-width: 230px;
+        padding: 6px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        background-color: #ffffff;
+        box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.25);
+      }
+
+      .menu-more.open {
+        display: block;
+      }
+
+      .menu-more .menu-link {
+        justify-content: space-between;
+        min-height: 48px;
+      }
+
+      .portal-main {
+        padding: 16px;
+      }
+
+      .portal-footer {
+        padding: 8px 16px;
+      }
+
+      .footer-inner {
+        gap: 0 8px;
+      }
+
+      .footer-email {
+        min-height: 44px;
+      }
+    }
+
+    /* Phones held sideways: video fills the height under the header, the rest scrolls */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .portal-header {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
+      .brand-badge {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-badge img,
+      .brand-badge svg {
+        width: 48px;
+        height: 48px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+      }
+
+      .portal-main {
+        padding: 4px 16px 12px;
+      }
+
+      .video-card {
+        max-width: max(280px, calc((100vh - 76px) * 16 / 9));
+        max-width: max(280px, calc((100dvh - 76px) * 16 / 9));
+      }
+
+      .footer-email {
+        min-height: 44px;
+      }
+    }
+
+    /* Phones: brand name on two lines to leave room for the buttons */
+    @media (max-width: 480px) {
+      .brand-title {
+        font-size: 18px;
+        line-height: 1.1;
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-title {
+        font-size: 15px;
+      }
+
+      .portal-menu {
+        gap: 6px;
+      }
+
+      .menu-link--join {
+        padding: 0 8px;
+        font-size: 13px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .portal-card,
-      .card-arrow,
+      .menu-link,
       .video-play-icon {
         transition: none;
       }
@@ -501,91 +544,57 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
-  <div class="top-spacer" aria-hidden="true"></div>
+  <header class="portal-header">
+    <div class="brand">
+      <div class="brand-badge">
+        <img
+          src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
+          alt="Geoscience Arabia"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Geoscience Arabia Mark">
+          <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.6" />
+          <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h1 class="brand-title">Geoscience Arabia</h1>
+    </div>
+
+    <nav class="portal-menu" aria-label="Main">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="More links" aria-expanded="false" aria-controls="menu-more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 6H21M3 12H21M3 18H21" />
+        </svg>
+      </button>
+      <div class="menu-more" id="menu-more">
+        <a href="https://geoarabia.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Virtual Outcrop — geoarabia.com"
+           class="menu-link">Virtual Outcrop</a>
+        <a href="https://geosciencearabia.com/strata"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Stratigraphy (in progress) — geosciencearabia.com/strata"
+           class="menu-link">Stratigraphy <span class="menu-status">in progress</span></a>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqcdmMzVkyg9wPre1unoU4I3A-en9FdnY_VeEFWwtQgRAXZA/viewform"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Join the team — opens Google Form"
+         class="menu-link menu-link--join">Join the team</a>
+    </nav>
+  </header>
 
   <main class="portal-main">
-
-    <div class="brand-badge">
-      <img
-        src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
-        alt="Geoscience Arabia"
-        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-      />
-      <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Geoscience Arabia Mark">
-        <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.6" />
-        <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
-        <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
-        <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
-        <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" />
-      </svg>
-    </div>
-
-    <h1 class="brand-title">Geoscience Arabia</h1>
-
-    <div class="cards-row">
-
-      <a href="https://geoarabia.com"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Virtual Outcrop — geoarabia.com"
-         class="portal-card">
-        <div class="card-left">
-          <span class="card-icon-tile">
-            <img
-              src="https://github.com/geosciencearabia/geosciencearabia.github.io/blob/main/images/geoarabia-mark.png?raw=true"
-              alt=""
-              aria-hidden="true"
-              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-            />
-            <svg class="hidden" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="36" cy="21" r="6.5" fill="#F3A833" stroke="#0F172A" stroke-width="3.8" />
-              <path d="M13 31C19 30 24 27 28 25" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
-              <path d="M44 26C47 28 49.5 30 51.5 31.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
-              <path d="M11 40C20 39 27 34 34 34C41 34 47 38 53 40" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
-              <path d="M14 48.5C23 47.5 30 43.5 37 43.5C43 43.5 48 46.5 51.5 48.5" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round" />
-            </svg>
-          </span>
-          <div class="card-text">
-            <span class="card-label">Virtual Outcrop</span>
-          </div>
-        </div>
-
-        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-
-      <a href="https://geosciencearabia.com/strata"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Stratigraphy (in progress) — geosciencearabia.com/strata"
-         class="portal-card">
-        <div class="card-left">
-          <span class="card-icon-tile">
-            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="8.5" y="12" width="15" height="4" fill="#F3A833" />
-              <rect x="8.5" y="6.5" width="15" height="19" rx="1.5" stroke="#0F172A" stroke-width="1.75" stroke-linejoin="round" />
-              <path d="M8.5 12H23.5M8.5 16H23.5M8.5 20.5H23.5" stroke="#0F172A" stroke-width="1.65" stroke-linecap="round" />
-              <path d="M14 6.5V12M18.5 16V20.5" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-          </span>
-          <div class="card-text">
-            <span class="card-label">Stratigraphy</span>
-            <span class="card-status">in progress</span>
-          </div>
-        </div>
-
-        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-
-    </div>
 
     <div class="video-card">
       <div class="video-frame" id="video-frame">
         <button type="button" class="video-play" id="video-play" aria-label="Play the documentary">
-          <img src="https://i.ytimg.com/vi/XZLPYQO-6N8/hqdefault.jpg" alt="" aria-hidden="true" />
+          <img src="https://i.ytimg.com/vi/XZLPYQO-6N8/maxresdefault.jpg" alt="" aria-hidden="true" />
           <span class="video-play-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
               <path d="M7 4.5v15l12.5-7.5L7 4.5z" />
@@ -595,22 +604,9 @@
       </div>
     </div>
 
-    <div class="join-row">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqcdmMzVkyg9wPre1unoU4I3A-en9FdnY_VeEFWwtQgRAXZA/viewform"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Join the team — opens Google Form"
-         class="portal-card portal-card--join">
-        <div class="card-left">
-          <div class="card-text">
-            <span class="card-label">Join the team</span>
-          </div>
-        </div>
-
-        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+    <div class="video-note">
+      <p>This documentary and its data have not yet been reviewed. Please do not use, cite or share them.</p>
+      <p lang="ar" dir="rtl">لم تتم مراجعة هذا الفيلم الوثائقي وبياناته بعد. يُرجى عدم استخدامهما أو الاستشهاد بهما أو مشاركتهما.</p>
     </div>
   </main>
 
@@ -644,6 +640,27 @@
   </footer>
 
   <script>
+    // Small screens: the menu button opens and closes the other links
+    (function () {
+      const toggle = document.getElementById('menu-toggle');
+      const more = document.getElementById('menu-more');
+      if (!toggle || !more) return;
+      const set = function (open) {
+        more.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      toggle.addEventListener('click', function () { set(!more.classList.contains('open')); });
+      more.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('click', function (e) {
+        if (!more.contains(e.target) && !toggle.contains(e.target)) set(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && more.classList.contains('open')) { set(false); toggle.focus(); }
+      });
+    })();
+  </script>
+
+  <script>
     // Documentary: load the YouTube player only when the thumbnail is clicked
     (function () {
       const play = document.getElementById('video-play');
@@ -671,8 +688,8 @@
       const k = 100 / 100; // terrain intensity (text.txt default 100%)
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const animate = on && !reduced;
-      const P = { low: [29, 78, 216], mid: [14, 116, 144], high: [127, 43, 66] };
-      const ZN = 1.2, ZF = 11, CH = 1.3;
+      const P = { low: [51, 65, 85], mid: [100, 116, 139], high: [243, 168, 51] }; // logo colours: navy to amber
+      const ZN = 1, ZF = 11, CH = 1.3;
       let W = 0, H = 0, raf = null, time = 0, last = performance.now();
       let mx = 0, my = 0, tx = 0, ty = 0;
 
@@ -689,20 +706,23 @@
         ctx.clearRect(0, 0, W, H);
         if (!on) return;
         const mob = W < 640, ds = mob ? .72 : 1;
-        const cols = Math.round(60 * ds), rows = Math.round(32 * ds);
+        const cols = Math.round(160 * ds), rows = Math.round(80 * ds);
         const focal = Math.max(W, H * 1.4) * (mob ? .48 : .55);
-        const hz = H * (mob ? .5 : .56) + my * 22; // horizon sits low so the terrain stays beneath the content
+        const vs = H * .95; // vertical scale: near edge runs past the bottom of the screen
+        const hz = H / 3 - CH / ZF * vs + my * 22; // far edge sits at 1/3 height, so the terrain covers the lower 2/3
         const scanZ = ZN + ((time * .12) % 1) * (ZF - ZN);
         const g = [];
         for (let r = 0; r < rows; r++) {
-          const z = ZF - Math.pow(r / (rows - 1), 1.2) * (ZF - ZN);
+          const z = ZF - Math.pow(r / (rows - 1), .5) * (ZF - ZN);
           const f = Math.pow(1 - (z - ZN) / (ZF - ZN), .8), sb = Math.exp(-((z - scanZ) ** 2) * 1.5);
-          const row = [];
+          const row = [], edge = 44 / (cols - 1) / z * focal; // two cells of margin past each side
           for (let c = 0; c < cols; c++) {
-            const x = (c / (cols - 1) - .5) * 16 + mx * 1.5;
+            const x = (c / (cols - 1) - .5) * 22 + mx * 1.5;
+            const sx = W / 2 + (x - mx * .3) / z * focal;
+            if (sx < -edge || sx > W + edge) { row.push({ sx, sy: hz + CH / z * vs, f, sb }); continue; } // off screen: skip the maths
             const y = height(x, z + time * .4, time);
             const h = Math.max(0, Math.min(1, (y + .6) / 1.9));
-            row.push({ sx: W / 2 + (x - mx * .3) / z * focal, sy: hz + (CH - y) / z * focal * .55,
+            row.push({ sx, sy: hz + (CH - y * .7) / z * vs,
               col: h < .5 ? lerp(P.low, P.mid, h * 2) : lerp(P.mid, P.high, (h - .5) * 2), f, sb });
           }
           g.push(row);
@@ -710,12 +730,13 @@
         ctx.lineWidth = .9;
         for (const row of g) {
           ctx.beginPath();
-          row.forEach((p, c) => (c ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy)));
-          ctx.strokeStyle = `rgba(14,116,144,${Math.min(.9, (.16 + row[0].f * .3 + row[0].sb * .4) * k)})`;
+          for (const p of row) if (p.col) ctx.lineTo(p.sx, p.sy); // col is only set near the screen
+          ctx.strokeStyle = `rgba(51,65,85,${Math.min(.9, (.08 + row[0].f * .12 + row[0].sb * .1) * k)})`;
           ctx.stroke();
         }
         ctx.beginPath();
         for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+          if (!g[r][c].col && !g[r + 1][c].col) continue; // off screen
           const n = hash(r, c);
           let a, b;
           if (n < .14) { a = g[r][c]; b = g[r + 1][c + 1]; }
@@ -724,19 +745,20 @@
           else continue;
           ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy);
         }
-        ctx.strokeStyle = `rgba(14,116,144,${Math.min(.6, .2 * k)})`;
+        ctx.strokeStyle = `rgba(51,65,85,${Math.min(.6, .09 * k)})`;
         ctx.stroke();
         for (const row of g) for (const p of row) {
-          const s = .9 + p.f * 1.5 + p.sb * 1.3;
-          ctx.fillStyle = `rgba(${p.col[0] | 0},${p.col[1] | 0},${p.col[2] | 0},${Math.min(.95, (.3 + p.f * .5 + p.sb * .4) * k)})`;
+          if (p.sx < 0 || p.sx > W || p.sy > H) continue; // off screen
+          const s = .8 + p.f * 1.1 + p.sb * .6;
+          ctx.fillStyle = `rgba(${p.col[0] | 0},${p.col[1] | 0},${p.col[2] | 0},${Math.min(.95, (.18 + p.f * .3 + p.sb * .2) * k)})`;
           ctx.fillRect(p.sx - s / 2, p.sy - s / 2, s, s);
         }
         for (const p of parts) {
           p.y -= p.s * dt;
           if (p.y < 0) { p.y = 1; p.x = Math.random(); }
           const alpha = (.25 + .5 * Math.abs(Math.sin(time * 2 + p.p))) * (p.y < .6 ? p.y / .6 : 1) * .55 * k;
-          ctx.fillStyle = `rgba(127,43,66,${alpha})`;
-          ctx.fillRect(p.x * W, p.y * H * .7, 2, 2);
+          ctx.fillStyle = `rgba(243,168,51,${alpha})`;
+          ctx.fillRect(p.x * W, H / 3 + p.y * H * 2 / 3, 2, 2);
         }
       };
 
